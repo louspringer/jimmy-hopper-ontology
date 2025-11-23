@@ -1,0 +1,28 @@
+graph TD
+
+    subgraph Humans
+        Lou[“Lou Springer”]
+        Arnold[“Arnold Wipple”]
+    end
+
+    subgraph LLM_Agents["The Beasts"]
+        GPT5["GPT-5.x Agent"]
+        Claude["Claude Agent"]
+        Cursor["Cursor IDE Agent"]
+        Elmo["Elmo Agent"]
+    end
+
+    subgraph OntologyProject["Jimmy Hopper Ontology Project"]
+        JHO["Ontology + SHACL + PROV + EVRO"]
+    end
+
+    Lou -->|contributes| JHO
+    Arnold -->|conceptual input| JHO
+
+    GPT5 -->|primary synthesis| JHO
+    Claude -->|critical reflection| JHO
+    Cursor -->|workspace scaffolding| JHO
+    Elmo -->|continuity + protocols| JHO
+
+    Lou -->|leads| LLM_Agents
+    LLM_Agents -->|support| Arnold

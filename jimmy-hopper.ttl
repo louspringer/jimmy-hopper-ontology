@@ -1,0 +1,427 @@
+@prefix :        <https://github.com/louspringer/jimmy-hopper/ontology#> .
+@prefix jh:      <https://github.com/louspringer/jimmy-hopper/ontology#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf:    <http://xmlns.com/foaf/0.1/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix schema:  <http://schema.org/> .
+
+#################################################################
+# Ontology header
+#################################################################
+
+jh:JimmyHopperVocalOntology
+    a                owl:Ontology ;
+    dcterms:title    "Jimmy Hopper Vocal Profile and Five-Octave Range Ontology" ;
+    dcterms:creator  "Lou Springer" , "GPT-5.1 Thinking (assistant co-author)" ;
+    dcterms:description
+        "An ontology capturing Jimmy Hopper’s vocal profile, five-octave range implications,          stage persona, genres, and comparative framing against Minnie Riperton." ;
+    dcterms:created  "2025-11-23"^^xsd:date ;
+    owl:versionInfo  "v0.1.0" .
+
+#################################################################
+# Core classes
+#################################################################
+
+jh:VocalArtist a owl:Class ;
+    rdfs:label "Vocal Artist" ;
+    rdfs:comment "A human vocalist whose technique, range, and stage persona are being modeled." .
+
+jh:VocalRangeProfile a owl:Class ;
+    rdfs:label "Vocal Range Profile" ;
+    rdfs:comment "A structured description of a singer’s total, usable, and power ranges and their implications." .
+
+jh:RangeShapeProfile a owl:Class ;
+    rdfs:label "Range Shape Profile" ;
+    rdfs:comment "A qualitative profile of how a singer’s range is distributed (e.g., top-heavy, balanced)." .
+
+jh:VocalRegister a owl:Class ;
+    rdfs:label "Vocal Register" ;
+    rdfs:comment "A distinct phonatory pattern or register (chest, head, falsetto, whistle, etc.)." .
+
+jh:Genre a owl:Class ;
+    rdfs:label "Genre" ;
+    rdfs:comment "A musical genre or stylistic domain relevant to the artist." .
+
+jh:StagePersona a owl:Class ;
+    rdfs:label "Stage Persona" ;
+    rdfs:comment "A representation of an artist’s visual style, behavior, and perceived identity on stage." .
+
+jh:AwardsProfile a owl:Class ;
+    rdfs:label "Awards Profile" ;
+    rdfs:comment "A bundle of notable awards, residencies, and industry recognitions for an artist." .
+
+jh:PerformanceContext a owl:Class ;
+    rdfs:label "Performance Context" ;
+    rdfs:comment "A venue or setting that shapes how an artist’s range and persona are deployed." .
+
+jh:AudienceImpactProfile a owl:Class ;
+    rdfs:label "Audience Impact Profile" ;
+    rdfs:comment "A model of how an artist’s performance affects audience perception and demographics." .
+
+jh:ImplicationDimension a owl:Class ;
+    rdfs:label "Implication Dimension" ;
+    rdfs:comment "A dimension along which a large vocal range has consequences (technical, physiological, artistic, etc.)." .
+
+jh:ComparisonProfile a owl:Class ;
+    rdfs:label "Comparison Profile" ;
+    rdfs:comment "A structured comparison between two or more vocal artists." .
+
+#################################################################
+# Registers and implication dimensions (individuals)
+#################################################################
+
+jh:ChestVoice a jh:VocalRegister ;
+    rdfs:label "Chest Voice" .
+
+jh:HeadVoice a jh:VocalRegister ;
+    rdfs:label "Head Voice" .
+
+jh:Falsetto a jh:VocalRegister ;
+    rdfs:label "Falsetto" .
+
+jh:WhistleRegister a jh:VocalRegister ;
+    rdfs:label "Whistle Register" .
+
+jh:TechnicalImplication a jh:ImplicationDimension ;
+    rdfs:label "Technical Implication" ;
+    rdfs:comment "Consequences for flexibility, tessitura, and register coordination." .
+
+jh:PhysiologicalImplication a jh:ImplicationDimension ;
+    rdfs:label "Physiological Implication" ;
+    rdfs:comment "Consequences for anatomy, endurance, and injury risk." .
+
+jh:ArtisticImplication a jh:ImplicationDimension ;
+    rdfs:label "Artistic Implication" ;
+    rdfs:comment "Impact on genre bending, repertoire, and musical storytelling." .
+
+jh:AudiencePsychologyImplication a jh:ImplicationDimension ;
+    rdfs:label "Audience Psychology Implication" ;
+    rdfs:comment "Impact on awe, spectacle, and perceived virtuosity." .
+
+jh:ReputationImplication a jh:ImplicationDimension ;
+    rdfs:label "Reputation Implication" ;
+    rdfs:comment "Effects on branding, expectations, and industry positioning." .
+
+jh:LongTermProfessionalImplication a jh:ImplicationDimension ;
+    rdfs:label "Long-Term Professional Implication" ;
+    rdfs:comment "Effects on career sustainability, vocal maintenance, and artistic identity over time." .
+
+#################################################################
+# Genres (individuals)
+#################################################################
+
+jh:Rock a jh:Genre ;
+    rdfs:label "Rock" .
+
+jh:SymphonicRock a jh:Genre ;
+    rdfs:label "Symphonic Rock" .
+
+jh:ClassicalCrossover a jh:Genre ;
+    rdfs:label "Classical Crossover" .
+
+jh:OperaticPop a jh:Genre ;
+    rdfs:label "Operatic Pop" .
+
+jh:Soul a jh:Genre ;
+    rdfs:label "Soul" .
+
+jh:RnB a jh:Genre ;
+    rdfs:label "R&B" .
+
+jh:Pop a jh:Genre ;
+    rdfs:label "Pop" .
+
+#################################################################
+# Object properties
+#################################################################
+
+jh:hasRangeProfile a owl:ObjectProperty ;
+    rdfs:domain jh:VocalArtist ;
+    rdfs:range  jh:VocalRangeProfile ;
+    rdfs:label "has range profile" .
+
+jh:hasRangeShapeProfile a owl:ObjectProperty ;
+    rdfs:domain jh:VocalRangeProfile ;
+    rdfs:range  jh:RangeShapeProfile ;
+    rdfs:label "has range shape profile" .
+
+jh:usesRegister a owl:ObjectProperty ;
+    rdfs:domain jh:VocalRangeProfile ;
+    rdfs:range  jh:VocalRegister ;
+    rdfs:label "uses register" .
+
+jh:emphasizesRegister a owl:ObjectProperty ;
+    rdfs:domain jh:VocalRangeProfile ;
+    rdfs:range  jh:VocalRegister ;
+    rdfs:label "emphasizes register" .
+
+jh:performsGenre a owl:ObjectProperty ;
+    rdfs:domain jh:VocalArtist ;
+    rdfs:range  jh:Genre ;
+    rdfs:label "performs genre" .
+
+jh:hasStagePersona a owl:ObjectProperty ;
+    rdfs:domain jh:VocalArtist ;
+    rdfs:range  jh:StagePersona ;
+    rdfs:label "has stage persona" .
+
+jh:hasAwardsProfile a owl:ObjectProperty ;
+    rdfs:domain jh:VocalArtist ;
+    rdfs:range  jh:AwardsProfile ;
+    rdfs:label "has awards profile" .
+
+jh:performsInContext a owl:ObjectProperty ;
+    rdfs:domain jh:VocalArtist ;
+    rdfs:range  jh:PerformanceContext ;
+    rdfs:label "performs in context" .
+
+jh:hasAudienceImpactProfile a owl:ObjectProperty ;
+    rdfs:domain jh:VocalArtist ;
+    rdfs:range  jh:AudienceImpactProfile ;
+    rdfs:label "has audience impact profile" .
+
+jh:hasImplication a owl:ObjectProperty ;
+    rdfs:domain jh:VocalRangeProfile ;
+    rdfs:range  jh:ImplicationDimension ;
+    rdfs:label "has implication along dimension" .
+
+jh:comparedTo a owl:ObjectProperty ;
+    rdfs:domain jh:ComparisonProfile ;
+    rdfs:range  jh:VocalArtist ;
+    rdfs:label "compared to artist" .
+
+#################################################################
+# Datatype properties
+#################################################################
+
+jh:rangeSpanOctaves a owl:DatatypeProperty ;
+    rdfs:domain jh:VocalRangeProfile ;
+    rdfs:range  xsd:decimal ;
+    rdfs:label "range span (octaves)" .
+
+jh:hasTotalRangeDescriptor a owl:DatatypeProperty ;
+    rdfs:domain jh:VocalRangeProfile ;
+    rdfs:range  xsd:string ;
+    rdfs:label "total range descriptor" ;
+    rdfs:comment "Textual description of the extreme low and high notes." .
+
+jh:hasTessituraDescriptor a owl:DatatypeProperty ;
+    rdfs:domain jh:VocalRangeProfile ;
+    rdfs:range  xsd:string ;
+    rdfs:label "tessitura descriptor" ;
+    rdfs:comment "Textual description of the singer’s main usable range." .
+
+jh:hasQuote a owl:DatatypeProperty ;
+    rdfs:domain rdfs:Resource ;
+    rdfs:range  xsd:string ;
+    rdfs:label "has quote" .
+
+jh:hasDescriptor a owl:DatatypeProperty ;
+    rdfs:domain rdfs:Resource ;
+    rdfs:range  xsd:string ;
+    rdfs:label "has descriptor" .
+
+jh:hasRecognition a owl:DatatypeProperty ;
+    rdfs:domain jh:AwardsProfile ;
+    rdfs:range  xsd:string ;
+    rdfs:label "has recognition" .
+
+jh:hasRiskFactor a owl:DatatypeProperty ;
+    rdfs:domain jh:VocalRangeProfile ;
+    rdfs:range  xsd:string ;
+    rdfs:label "has risk factor" .
+
+jh:hasExpectation a owl:DatatypeProperty ;
+    rdfs:domain jh:AudienceImpactProfile ;
+    rdfs:range  xsd:string ;
+    rdfs:label "has expectation" .
+
+jh:hasIdentityAnchor a owl:DatatypeProperty ;
+    rdfs:domain rdfs:Resource ;
+    rdfs:range  xsd:string ;
+    rdfs:label "has identity anchor" .
+
+#################################################################
+# Range shape profiles
+#################################################################
+
+jh:TopHeavyRangeShape a jh:RangeShapeProfile ;
+    rdfs:label "Top-Heavy Range Shape" ;
+    jh:hasDescriptor "Range distribution is heavily weighted toward extremely high notes (e.g., whistle register)." .
+
+jh:BalancedRangeShape a jh:RangeShapeProfile ;
+    rdfs:label "Balanced Range Shape" ;
+    jh:hasDescriptor "Range is broadly usable from low through high registers, enabling genre-bridging and character shifts." .
+
+#################################################################
+# Artists
+#################################################################
+
+jh:JimmyHopper a jh:VocalArtist , foaf:Person ;
+    foaf:name "Jimmy Hopper" ;
+    schema:birthPlace "Virginia, United States" ;
+    jh:hasQuote "Hopper is Freddie Mercury meets Andrea Bocelli." ;
+    jh:performsGenre jh:Rock , jh:SymphonicRock , jh:ClassicalCrossover , jh:OperaticPop ;
+    jh:hasStagePersona jh:JimmyHopperStagePersona ;
+    jh:hasRangeProfile jh:JimmyHopperFiveOctaveRange ;
+    jh:hasAwardsProfile jh:JimmyHopperAwards ;
+    jh:performsInContext jh:LasVegasHeadlinerContext ;
+    jh:hasAudienceImpactProfile jh:JimmyHopperAudienceImpact .
+
+jh:MinnieRiperton a jh:VocalArtist , foaf:Person ;
+    foaf:name "Minnie Riperton" ;
+    jh:performsGenre jh:Soul , jh:RnB , jh:Pop ;
+    jh:hasRangeProfile jh:MinnieRipertonFiveOctaveRange ;
+    jh:hasStagePersona jh:MinnieRipertonStagePersona ;
+    jh:hasAudienceImpactProfile jh:MinnieRipertonAudienceImpact .
+
+#################################################################
+# Stage personas
+#################################################################
+
+jh:JimmyHopperStagePersona a jh:StagePersona ;
+    rdfs:label "Jimmy Hopper Stage Persona" ;
+    jh:hasDescriptor
+        "High-energy, genre-bending performer with spiked white hair,          shifting between opera-level vocals and symphonic rock that brings the house down." .
+
+jh:MinnieRipertonStagePersona a jh:StagePersona ;
+    rdfs:label "Minnie Riperton Stage Persona" ;
+    jh:hasDescriptor
+        "Ethereal, sweet, and intimate presence with explosive, controlled excursions into the whistle register." .
+
+#################################################################
+# Awards and performance context
+#################################################################
+
+jh:JimmyHopperAwards a jh:AwardsProfile ;
+    rdfs:label "Jimmy Hopper Awards and Recognitions" ;
+    jh:hasRecognition "Pop Vocalist of the Year (San Francisco Concerto Orchestra)" ;
+    jh:hasRecognition "Las Vegas Entertainer of the Year (Gaming Today)" ;
+    jh:hasRecognition "Performer of the Year (Las Vegas Review-Journal)" .
+
+jh:LasVegasHeadlinerContext a jh:PerformanceContext ;
+    rdfs:label "Las Vegas Headliner Context" ;
+    jh:hasDescriptor
+        "Four-year headliner run at Bellagio and other high-production venues;          supports theatrical, high-dynamic-range vocal performances that exploit large range and showmanship." .
+
+#################################################################
+# Audience impact profiles
+#################################################################
+
+jh:JimmyHopperAudienceImpact a jh:AudienceImpactProfile ;
+    rdfs:label "Jimmy Hopper Audience Impact" ;
+    jh:hasDescriptor
+        "Spectacle-driven, cross-generational appeal rooted in genre fusion and extreme range." ;
+    jh:hasExpectation
+        "Audiences expect big climactic moments, operatic peaks, and rock power—night after night." .
+
+jh:MinnieRipertonAudienceImpact a jh:AudienceImpactProfile ;
+    rdfs:label "Minnie Riperton Audience Impact" ;
+    jh:hasDescriptor
+        "Iconic association with whistle-register peaks, especially in 'Lovin’ You',          creating a benchmark for altitude-focused vocal feats." ;
+    jh:hasExpectation
+        "Audiences expect breathtaking high notes and seamless transitions into whistle register." .
+
+#################################################################
+# Vocal range profiles
+#################################################################
+
+jh:JimmyHopperFiveOctaveRange a jh:VocalRangeProfile ;
+    rdfs:label "Jimmy Hopper Five-Octave Range Profile" ;
+    jh:rangeSpanOctaves "5.0"^^xsd:decimal ;
+    jh:hasTotalRangeDescriptor
+        "Approximate five-octave physiological range spanning low baritone territory up through high tenor/countertenor." ;
+    jh:hasTessituraDescriptor
+        "Powerful, usable middle span across baritone–tenor–countertenor zones;          used for classical crossover, rock belting, and dramatic character shifts." ;
+    jh:usesRegister jh:ChestVoice , jh:HeadVoice , jh:Falsetto ;
+    jh:hasRangeShapeProfile jh:BalancedRangeShape ;
+    jh:hasImplication jh:TechnicalImplication ,
+                     jh:PhysiologicalImplication ,
+                     jh:ArtisticImplication ,
+                     jh:AudiencePsychologyImplication ,
+                     jh:ReputationImplication ,
+                     jh:LongTermProfessionalImplication ;
+    jh:hasRiskFactor
+        "High demand on vocal folds and breath support; sustained touring requires disciplined technique to avoid fatigue or injury." ;
+    jh:hasDescriptor
+        "Five-octave range used not only as a stunt but as a vehicle for genre fusion:          operatic lines, rock belts, and rapid shifts in color within a single show." ;
+    jh:hasIdentityAnchor
+        "Positions Hopper as a crossover outlier—'the guy who can do everything'—anchoring his brand to versatility." .
+
+jh:MinnieRipertonFiveOctaveRange a jh:VocalRangeProfile ;
+    rdfs:label "Minnie Riperton Five-Octave Range Profile" ;
+    jh:rangeSpanOctaves "5.0"^^xsd:decimal ;
+    jh:hasTotalRangeDescriptor
+        "Approximately five octaves, often cited from around C♯3 to above F♯7,          with sustained and controllable whistle-register notes." ;
+    jh:hasTessituraDescriptor
+        "Usable and expressive middle and upper registers, with top-heavy extension into whistle that defines her signature sound." ;
+    jh:usesRegister jh:ChestVoice , jh:HeadVoice , jh:Falsetto , jh:WhistleRegister ;
+    jh:emphasizesRegister jh:WhistleRegister ;
+    jh:hasRangeShapeProfile jh:TopHeavyRangeShape ;
+    jh:hasImplication jh:TechnicalImplication ,
+                     jh:PhysiologicalImplication ,
+                     jh:ArtisticImplication ,
+                     jh:AudiencePsychologyImplication ,
+                     jh:ReputationImplication ,
+                     jh:LongTermProfessionalImplication ;
+    jh:hasDescriptor
+        "Five-octave range whose upper extreme—whistle register—became a defining artistic signature rather than a rare flourish." ;
+    jh:hasIdentityAnchor
+        "Positions Riperton as a canonical reference for altitude: one of the highest, most controlled whistle-register voices in mainstream music." .
+
+#################################################################
+# Comparison profile: Hopper vs. Riperton
+#################################################################
+
+jh:HopperVsRipertonComparison a jh:ComparisonProfile ;
+    rdfs:label "Jimmy Hopper vs. Minnie Riperton Comparison" ;
+    jh:comparedTo jh:JimmyHopper , jh:MinnieRiperton ;
+    jh:hasDescriptor
+        "Both artists are modeled as five-octave singers, but with different range distributions and use cases:          Hopper’s profile is balanced and genre-bridging (versatility), while Riperton’s is top-heavy and altitude-focused (whistle dominance)." ;
+    jh:hasDescriptor
+        "Hopper leverages range to traverse baritone–tenor–countertenor roles within rock, symphonic rock, and classical crossover contexts,          creating theatrical shock and genre fusion. Riperton leverages range to create ethereal, sweet textures punctuated by          extreme whistle peaks that redefined expectations for the female voice in soul and R&B." ;
+    jh:hasDescriptor
+        "Numerically similar span (~5 octaves), but different identity anchors:          Hopper = versatility and spectacle across genres; Riperton = breathtaking altitude and whistle-register control." .
+
+#################################################################
+# Implication elaborations (capturing the analysis text)
+#################################################################
+
+# Technical
+jh:JimmyHopperFiveOctaveRange
+    jh:hasDescriptor
+        "Distinguishes between total physiological range, musically viable range, and power range;          emphasizes that a five-octave span does not imply every note is equally usable in performance." .
+
+jh:MinnieRipertonFiveOctaveRange
+    jh:hasDescriptor
+        "Highlights smooth transitions from head voice to whistle and the ability to phrase, sustain vibrato,          and control pitch in whistle register, which is extremely rare." .
+
+# Physiological
+jh:JimmyHopperFiveOctaveRange
+    jh:hasDescriptor
+        "Implies unusual flexibility of vocal folds, efficient CT–TA coordination, strong breath support,          and high neuromuscular control to manage rapid register shifts during high-energy shows." .
+
+jh:MinnieRipertonFiveOctaveRange
+    jh:hasDescriptor
+        "Implies elite control of laryngeal tilt and airflow in the uppermost registers,          where small physiological changes produce large acoustic differences." .
+
+# Artistic
+jh:JimmyHopperFiveOctaveRange
+    jh:hasDescriptor
+        "Supports rock belting, classical-style phrases, and theatrical character changes within a single performance,          well-suited to Las Vegas and large venues that reward spectacle." .
+
+jh:MinnieRipertonFiveOctaveRange
+    jh:hasDescriptor
+        "Supports intimate, melodic R&B lines that can suddenly open into whistle peaks,          turning altitude itself into a narrative and emotional device." .
+
+# Audience & reputation
+jh:JimmyHopperAudienceImpact
+    jh:hasExpectation
+        "Audience anticipates genre-stepping transitions and big, house-down moments;          the extreme range shapes both booking decisions and show design." .
+
+jh:MinnieRipertonAudienceImpact
+    jh:hasExpectation
+        "Audience anticipates at least one 'impossible' high note;          her reputation anchors expectations around vocal altitude rather than stylistic fusion." .

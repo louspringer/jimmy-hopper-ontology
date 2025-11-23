@@ -1,0 +1,138 @@
+@prefix sh:      <http://www.w3.org/ns/shacl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix jh:      <https://github.com/louspringer/jimmy-hopper/ontology#> .
+
+#################################################################
+# Node shapes
+#################################################################
+
+jh:VocalArtistShape
+    a sh:NodeShape ;
+    sh:targetClass jh:VocalArtist ;
+    sh:property [
+        sh:path jh:hasRangeProfile ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class jh:VocalRangeProfile ;
+        sh:message "Each VocalArtist MUST have exactly one VocalRangeProfile." ;
+    ] ;
+    sh:property [
+        sh:path jh:performsGenre ;
+        sh:minCount 1 ;
+        sh:class jh:Genre ;
+        sh:message "Each VocalArtist MUST perform at least one Genre." ;
+    ] ;
+    sh:property [
+        sh:path jh:hasStagePersona ;
+        sh:minCount 1 ;
+        sh:class jh:StagePersona ;
+        sh:message "Each VocalArtist MUST have a StagePersona." ;
+    ] .
+
+jh:VocalRangeProfileShape
+    a sh:NodeShape ;
+    sh:targetClass jh:VocalRangeProfile ;
+    sh:property [
+        sh:path jh:rangeSpanOctaves ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:decimal ;
+        sh:minInclusive 1.0 ;
+        sh:maxInclusive 6.0 ;
+        sh:message "VocalRangeProfile MUST have a numeric rangeSpanOctaves between 1 and 6." ;
+    ] ;
+    sh:property [
+        sh:path jh:hasRangeShapeProfile ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:class jh:RangeShapeProfile ;
+        sh:message "VocalRangeProfile MUST have exactly one RangeShapeProfile." ;
+    ] ;
+    sh:property [
+        sh:path jh:usesRegister ;
+        sh:minCount 1 ;
+        sh:class jh:VocalRegister ;
+        sh:message "VocalRangeProfile MUST reference at least one VocalRegister via usesRegister." ;
+    ] ;
+    sh:property [
+        sh:path jh:hasImplication ;
+        sh:minCount 1 ;
+        sh:class jh:ImplicationDimension ;
+        sh:message "VocalRangeProfile MUST be linked to at least one ImplicationDimension." ;
+    ] ;
+    sh:property [
+        sh:path jh:hasTotalRangeDescriptor ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "VocalRangeProfile MUST include a textual total range descriptor." ;
+    ] ;
+    sh:property [
+        sh:path jh:hasTessituraDescriptor ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "VocalRangeProfile MUST describe its tessitura in text." ;
+    ] .
+
+jh:RangeShapeProfileShape
+    a sh:NodeShape ;
+    sh:targetClass jh:RangeShapeProfile ;
+    sh:property [
+        sh:path jh:hasDescriptor ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "RangeShapeProfile MUST have at least one descriptor string." ;
+    ] .
+
+jh:StagePersonaShape
+    a sh:NodeShape ;
+    sh:targetClass jh:StagePersona ;
+    sh:property [
+        sh:path jh:hasDescriptor ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "StagePersona MUST have at least one descriptor string." ;
+    ] .
+
+jh:AwardsProfileShape
+    a sh:NodeShape ;
+    sh:targetClass jh:AwardsProfile ;
+    sh:property [
+        sh:path jh:hasRecognition ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "AwardsProfile MUST list at least one recognition string." ;
+    ] .
+
+jh:AudienceImpactProfileShape
+    a sh:NodeShape ;
+    sh:targetClass jh:AudienceImpactProfile ;
+    sh:property [
+        sh:path jh:hasDescriptor ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "AudienceImpactProfile MUST describe impact with at least one descriptor." ;
+    ] ;
+    sh:property [
+        sh:path jh:hasExpectation ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "AudienceImpactProfile MUST include at least one audience expectation." ;
+    ] .
+
+jh:ComparisonProfileShape
+    a sh:NodeShape ;
+    sh:targetClass jh:ComparisonProfile ;
+    sh:property [
+        sh:path jh:comparedTo ;
+        sh:minCount 2 ;
+        sh:class jh:VocalArtist ;
+        sh:message "ComparisonProfile MUST compare at least two VocalArtists." ;
+    ] ;
+    sh:property [
+        sh:path jh:hasDescriptor ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "ComparisonProfile SHOULD document at least one descriptive statement." ;
+    ] .

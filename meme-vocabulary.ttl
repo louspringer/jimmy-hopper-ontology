@@ -1,0 +1,168 @@
+@prefix meme:     <https://nkllon.org/memes#> .
+@prefix collab:   <https://nkllon.org/collaboration#> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+@prefix sh:       <http://www.w3.org/ns/shacl#> .
+
+#################################################################
+# Meme Vocabulary as Ubiquitous Language
+#################################################################
+
+meme:MemeticTerm a owl:Class ;
+    rdfs:label "Memetic Term" ;
+    rdfs:comment
+        "A culturally meaningful shorthand unit used by human–LLM collaborators          to encode precise context or conceptual meaning. Part of the nkllon Ubiquitous Language." .
+
+meme:MemeEvolutionEvent a owl:Class ;
+    rdfs:label "Meme Evolution Event" ;
+    rdfs:comment "A process in which a meme is created, refined, or repurposed due to cultural or collaborative shifts." .
+
+meme:usedBy a owl:ObjectProperty ;
+    rdfs:domain meme:MemeticTerm ;
+    rdfs:range collab:HumanCollaborator ;
+    rdfs:label "used by" .
+
+meme:usedByAgent a owl:ObjectProperty ;
+    rdfs:domain meme:MemeticTerm ;
+    rdfs:range collab:LLMAgentContributor ;
+    rdfs:label "used by agent" .
+
+meme:hasMeaning a owl:DatatypeProperty ;
+    rdfs:domain meme:MemeticTerm ;
+    rdfs:range xsd:string ;
+    rdfs:label "has meaning" ;
+    rdfs:comment "Explicit semantic payload of the memetic term." .
+
+meme:hasFunction a owl:DatatypeProperty ;
+    rdfs:domain meme:MemeticTerm ;
+    rdfs:range xsd:string ;
+    rdfs:label "has function" ;
+    rdfs:comment "Describes how the meme operates as a linguistic tool: pointer, gradient, protocol cue, comedic compression, etc." .
+
+meme:triggersEvolution a owl:ObjectProperty ;
+    rdfs:domain meme:MemeticTerm ;
+    rdfs:range meme:MemeEvolutionEvent ;
+    rdfs:label "triggers evolution" .
+
+meme:evolvesFrom a owl:ObjectProperty ;
+    rdfs:domain meme:MemeticTerm ;
+    rdfs:range meme:MemeticTerm ;
+    rdfs:label "evolves from" .
+
+#################################################################
+# Evolution Triggers
+#################################################################
+
+meme:NewCollaboratorTrigger a meme:MemeEvolutionEvent ;
+    rdfs:label "New Collaborator Trigger" ;
+    rdfs:comment "Occurs when a new human joins the conversation and shifts cognitive or cultural dynamics." .
+
+meme:ConceptualBreakthroughTrigger a meme:MemeEvolutionEvent ;
+    rdfs:label "Conceptual Breakthrough Trigger" ;
+    rdfs:comment "Occurs when a new insight requires linguistic compression to stabilize reasoning." .
+
+meme:ProtocolShiftTrigger a meme:MemeEvolutionEvent ;
+    rdfs:label "Protocol Shift Trigger" ;
+    rdfs:comment "Occurs when collaboration norms, architectures, or LLM orchestration patterns change." .
+
+#################################################################
+# SHACL: Memetic term completeness
+#################################################################
+
+meme:MemeticTermShape
+    a sh:NodeShape ;
+    sh:targetClass meme:MemeticTerm ;
+    sh:property [
+        sh:path meme:hasMeaning ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every meme must have an explicit meaning." ;
+    ] ;
+    sh:property [
+        sh:path meme:hasFunction ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "Every meme must declare its communicative function." ;
+    ] .
+
+#################################################################
+# Core nkllon Memes
+#################################################################
+
+meme:lim42 a meme:MemeticTerm ;
+    rdfs:label "lim42" ;
+    meme:hasMeaning
+        "A recursion-stopper constant; the universal boundary term used when a          process tends toward infinite elaboration. Equivalent to 'this is enough structure – proceed.'" ;
+    meme:hasFunction "Protocol clamp; recursion terminator; gradient stabilizer." ;
+    meme:usedBy collab:LouSpringer ;
+    meme:usedByAgent collab:ElmoAgent .
+
+meme:goblinScore a meme:MemeticTerm ;
+    rdfs:label "Goblin Score (SCIG)" ;
+    meme:hasMeaning
+        "A shorthand for judging the strangeness, unexpectedness, or          implausibility of a model, code output, or solution." ;
+    meme:hasFunction "Error detector; intuition proxy; communal sanity check." ;
+    meme:usedBy collab:LouSpringer , collab:ArnoldWipple ;
+    meme:usedByAgent collab:GPT5Assistant , collab:ClaudeAgent .
+
+meme:TheBeasts a meme:MemeticTerm ;
+    rdfs:label "The Beasts" ;
+    meme:hasMeaning
+        "Name for the collective LLM ensemble operating in Lou’s lab, including          GPT agents, Claude, Cursor, Elmo, Fort agents, and others." ;
+    meme:hasFunction "Identity anchor; collaboration index; network reference point." ;
+    meme:usedBy collab:LouSpringer , collab:ArnoldWipple ;
+    meme:usedByAgent collab:GPT5Assistant , collab:CursorAgent , collab:ElmoAgent , collab:ClaudeAgent .
+
+meme:BowTie a meme:MemeticTerm ;
+    rdfs:label "Bow-Tie Pattern" ;
+    meme:hasMeaning
+       "Structured reasoning pattern of convergence and divergence used to         avoid the pitfalls of prompt sandwiches and hallucination drifts." ;
+    meme:hasFunction "Reasoning stabilizer; LLM alignment heuristic." ;
+    meme:usedBy collab:LouSpringer ;
+    meme:usedByAgent collab:GPT5Assistant , collab:ClaudeAgent .
+
+meme:MicDrop a meme:MemeticTerm ;
+    rdfs:label "Mic Drop" ;
+    meme:hasMeaning
+        "The closure signal indicating a point so clean, crisp, or          self-evidently correct that no elaboration is needed." ;
+    meme:hasFunction "End-of-argument marker; conversation trump card." ;
+    meme:usedBy collab:LouSpringer , collab:ArnoldWipple ;
+    meme:usedByAgent collab:ElmoAgent .
+
+#################################################################
+# Arnold-inspired Memes
+#################################################################
+
+meme:WipplePoint a meme:MemeticTerm ;
+    rdfs:label "Wipple Point" ;
+    meme:hasMeaning "The moment a conceptual insight snaps into place with unexpected clarity." ;
+    meme:hasFunction "Reasoning checkpoint; marks a turning point in understanding." ;
+    meme:usedBy collab:ArnoldWipple , collab:LouSpringer .
+
+meme:InsightDelta a meme:MemeticTerm ;
+    rdfs:label "Insight Delta" ;
+    meme:hasMeaning "The measurable gain in clarity after Arnold adds a perspective." ;
+    meme:hasFunction "Alignment marker; signals that the conceptual phase space has shifted." ;
+    meme:usedBy collab:ArnoldWipple , collab:LouSpringer ;
+    meme:usedByAgent collab:GPT5Assistant , collab:ClaudeAgent .
+
+meme:WippleSweep a meme:MemeticTerm ;
+    rdfs:label "Wipple Sweep" ;
+    meme:hasMeaning "When Arnold reframes a problem and clears away clutter to expose the core issue." ;
+    meme:hasFunction "Conceptual decluttering and refocus mechanism." ;
+    meme:usedBy collab:ArnoldWipple , collab:LouSpringer .
+
+meme:BrightHammer a meme:MemeticTerm ;
+    rdfs:label "Bright Hammer" ;
+    meme:hasMeaning "A precise, impactful reasoning strike that resolves a paradox or confusion." ;
+    meme:hasFunction "Adoption cue: adopt this frame; it resolves the conflict." ;
+    meme:usedBy collab:ArnoldWipple , collab:LouSpringer .
+
+meme:MammothGradient a meme:MemeticTerm ;
+    rdfs:label "Mammoth Gradient" ;
+    meme:hasMeaning "The shift in collaborative reasoning dynamics when Arnold joins a conversation." ;
+    meme:hasFunction "Collaboration intensity gauge; indicates before/after state of Arnold’s involvement." ;
+    meme:usedBy collab:ArnoldWipple , collab:LouSpringer ;
+    meme:usedByAgent collab:GPT5Assistant , collab:ElmoAgent .

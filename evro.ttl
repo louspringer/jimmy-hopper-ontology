@@ -1,0 +1,159 @@
+@prefix evro:   <https://nkllon.org/evro/ontology#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:    <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+
+#################################################################
+# Ontology header
+#################################################################
+
+evro:ExtremeVocalRangeOntology
+    a owl:Ontology ;
+    dcterms:title "Extreme Vocal Range Ontology (EVRO)" ;
+    dcterms:creator "Lou Springer" , "GPT-5.1 Thinking (assistant co-author)" ;
+    dcterms:description
+        "A base ontology for modeling singers with extreme vocal ranges,          including range spans, register usage, range shape, physiology, and comparative structures." ;
+    owl:versionInfo "v0.1.0" .
+
+#################################################################
+# Core classes
+#################################################################
+
+evro:ExtremeVocalArtist a owl:Class ;
+    rdfs:label "Extreme Vocal Artist" ;
+    rdfs:comment "A vocalist whose range, control, or extremity of registers is significantly beyond the norm." .
+
+evro:VocalRange a owl:Class ;
+    rdfs:label "Vocal Range" ;
+    rdfs:comment "An abstract representation of the notes a singer can produce across registers." .
+
+evro:RangeMeasurement a owl:Class ;
+    rdfs:label "Range Measurement" ;
+    rdfs:comment "A specific measurement or claim about a singer’s range, including method and reliability." .
+
+evro:VocalRegister a owl:Class ;
+    rdfs:label "Vocal Register" ;
+    rdfs:comment "A phonatory register (chest, head, falsetto, whistle, fry, subharmonics, etc.)." .
+
+evro:RangeShape a owl:Class ;
+    rdfs:label "Range Shape" ;
+    rdfs:comment "A qualitative pattern of how a range is distributed across low/mid/high extremes." .
+
+evro:PhysiologicalProfile a owl:Class ;
+    rdfs:label "Physiological Profile" ;
+    rdfs:comment "A description of anatomical and physiological factors enabling extreme range." .
+
+evro:PerformanceContext a owl:Class ;
+    rdfs:label "Performance Context" ;
+    rdfs:comment "A venue, genre, or setup that constrains or showcases an extreme voice." .
+
+evro:Comparison a owl:Class ;
+    rdfs:label "Extreme Vocal Comparison" ;
+    rdfs:comment "A comparative structure relating the ranges, registers, or performance identities of multiple artists." .
+
+evro:ImplicationDimension a owl:Class ;
+    rdfs:label "Implication Dimension" ;
+    rdfs:comment "A dimension along which extreme vocal range has consequences (technical, physiological, artistic, psychological, career)." .
+
+#################################################################
+# Object properties
+#################################################################
+
+evro:hasVocalRange a owl:ObjectProperty ;
+    rdfs:domain evro:ExtremeVocalArtist ;
+    rdfs:range  evro:VocalRange ;
+    rdfs:label "has vocal range" .
+
+evro:hasRangeMeasurement a owl:ObjectProperty ;
+    rdfs:domain evro:VocalRange ;
+    rdfs:range  evro:RangeMeasurement ;
+    rdfs:label "has range measurement" .
+
+evro:usesVocalRegister a owl:ObjectProperty ;
+    rdfs:domain evro:VocalRange ;
+    rdfs:range  evro:VocalRegister ;
+    rdfs:label "uses vocal register" .
+
+evro:hasRangeShape a owl:ObjectProperty ;
+    rdfs:domain evro:VocalRange ;
+    rdfs:range  evro:RangeShape ;
+    rdfs:label "has range shape" .
+
+evro:hasPhysiologicalProfile a owl:ObjectProperty ;
+    rdfs:domain evro:ExtremeVocalArtist ;
+    rdfs:range  evro:PhysiologicalProfile ;
+    rdfs:label "has physiological profile" .
+
+evro:performsInContext a owl:ObjectProperty ;
+    rdfs:domain evro:ExtremeVocalArtist ;
+    rdfs:range  evro:PerformanceContext ;
+    rdfs:label "performs in context" .
+
+evro:comparesArtist a owl:ObjectProperty ;
+    rdfs:domain evro:Comparison ;
+    rdfs:range  evro:ExtremeVocalArtist ;
+    rdfs:label "compares artist" .
+
+evro:hasImplication a owl:ObjectProperty ;
+    rdfs:domain evro:VocalRange ;
+    rdfs:range  evro:ImplicationDimension ;
+    rdfs:label "has implication along dimension" .
+
+#################################################################
+# Datatype properties
+#################################################################
+
+evro:spanInOctaves a owl:DatatypeProperty ;
+    rdfs:domain evro:VocalRange ;
+    rdfs:range  xsd:decimal ;
+    rdfs:label "span in octaves" .
+
+evro:lowestNote a owl:DatatypeProperty ;
+    rdfs:domain evro:RangeMeasurement ;
+    rdfs:range  xsd:string ;
+    rdfs:label "lowest note (symbolic)" .
+
+evro:highestNote a owl:DatatypeProperty ;
+    rdfs:domain evro:RangeMeasurement ;
+    rdfs:range  xsd:string ;
+    rdfs:label "highest note (symbolic)" .
+
+evro:measurementMethod a owl:DatatypeProperty ;
+    rdfs:domain evro:RangeMeasurement ;
+    rdfs:range  xsd:string ;
+    rdfs:label "measurement method" ;
+    rdfs:comment "Free-text or coded descriptor for how the range claim was obtained (studio analysis, live performance, fan claim, etc.)." .
+
+evro:measurementReliability a owl:DatatypeProperty ;
+    rdfs:domain evro:RangeMeasurement ;
+    rdfs:range  xsd:string ;
+    rdfs:label "measurement reliability" ;
+    rdfs:comment "Qualitative assessment of how trustworthy the measurement is (e.g., high, medium, low)." .
+
+evro:shapeDescriptor a owl:DatatypeProperty ;
+    rdfs:domain evro:RangeShape ;
+    rdfs:range  xsd:string ;
+    rdfs:label "range shape descriptor" .
+
+evro:profileDescriptor a owl:DatatypeProperty ;
+    rdfs:domain rdfs:Resource ;
+    rdfs:range  xsd:string ;
+    rdfs:label "profile descriptor" .
+
+#################################################################
+# Example range shapes
+#################################################################
+
+evro:TopHeavyShape a evro:RangeShape ;
+    rdfs:label "Top-heavy shape" ;
+    evro:shapeDescriptor "Range is disproportionately extended into high and ultra-high registers." .
+
+evro:BottomHeavyShape a evro:RangeShape ;
+    rdfs:label "Bottom-heavy shape" ;
+    evro:shapeDescriptor "Range is disproportionately extended into low and subharmonic registers." .
+
+evro:BalancedShape a evro:RangeShape ;
+    rdfs:label "Balanced shape" ;
+    evro:shapeDescriptor "Range is broadly usable across low, mid, and high registers." .

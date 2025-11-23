@@ -1,0 +1,18 @@
+graph TD
+
+    Lou --> Prop[Proposes or Validates Memes]
+    Arnold --> Prop
+
+    Prop --> Ont[Ontology Registry]
+    Ont --> GPT5
+    Ont --> Claude
+    Ont --> Cursor
+    Ont --> Elmo
+
+    GPT5 --> Use[Memes Used in Reasoning]
+    Claude --> Use
+    Cursor --> Use
+    Elmo --> Use
+
+    Use --> Feedback[Feedback Loop to Lou & Arnold]
+    Feedback --> Prop

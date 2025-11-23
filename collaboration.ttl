@@ -1,0 +1,98 @@
+@prefix collab:   <https://nkllon.org/collaboration#> .
+@prefix foaf:     <http://xmlns.com/foaf/0.1/> .
+@prefix prov:     <http://www.w3.org/ns/prov#> .
+@prefix dcterms:  <http://purl.org/dc/terms/> .
+@prefix rdfs:     <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:      <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:      <http://www.w3.org/2001/XMLSchema#> .
+
+#################################################################
+# Collaboration and contributor classes
+#################################################################
+
+collab:HumanCollaborator a owl:Class ;
+    rdfs:label "Human Collaborator" ;
+    rdfs:comment "A human participant engaged in conceptual, analytical, or creative collaboration." .
+
+collab:LLMAgentContributor a owl:Class ;
+    rdfs:label "LLM Agent Contributor" ;
+    rdfs:comment "An AI agent providing analytical, generative, or ontological contributions." .
+
+collab:CollaborativeNetwork a owl:Class ;
+    rdfs:label "Collaborative Network" ;
+    rdfs:comment "A persistent set of LLMs, humans, and tools working together on ontology and research artifacts." .
+
+collab:hasMember a owl:ObjectProperty ;
+    rdfs:domain collab:CollaborativeNetwork ;
+    rdfs:range  rdfs:Resource ;
+    rdfs:label "has member" .
+
+collab:contributedTo a owl:ObjectProperty ;
+    rdfs:label "contributed to" ;
+    rdfs:domain rdfs:Resource ;
+    rdfs:range  rdfs:Resource .
+
+#################################################################
+# The human collaborators
+#################################################################
+
+collab:LouSpringer
+    a collab:HumanCollaborator , foaf:Person ;
+    foaf:name "Lou Springer" ;
+    dcterms:description
+        "Ontology engineer, systems theoretician, enterprise architect, lab director of the nkllon observatory.          Provides structural models, formal ontologies, and multi-agent orchestration frameworks." .
+
+collab:ArnoldWipple
+    a collab:HumanCollaborator , foaf:Person ;
+    foaf:name "Arnold Wipple" ;
+    dcterms:description
+        "High-intellect collaborator with strong conceptual reasoning and          foundational knowledge of LLM capabilities. Works primarily at the analytical and conceptual layer,          with assistance from collaborative LLM agents for computational detail." .
+
+#################################################################
+# The Beasts: the multi-LLM collaborative ensemble
+#################################################################
+
+collab:TheBeasts
+    a collab:CollaborativeNetwork ;
+    rdfs:label "The Beasts" ;
+    dcterms:description
+        "The ensemble of collaborating LLM agents active in the nkllon laboratory,          including GPT variants, Claude models, Cursor agents, Elmo agents, Fort agents, and others participating in ontology synthesis,          code generation, modeling, and analytical refinement." ;
+    collab:hasMember collab:GPT5Assistant ,
+                     collab:ClaudeAgent ,
+                     collab:CursorAgent ,
+                     collab:ElmoAgent .
+
+# Concrete member individuals
+
+collab:GPT5Assistant a collab:LLMAgentContributor ;
+    foaf:name "GPT-5.x Family Agent" ;
+    dcterms:description "Primary synthesizer and ontology engine in this project." .
+
+collab:ClaudeAgent a collab:LLMAgentContributor ;
+    foaf:name "Claude" ;
+    dcterms:description "Cross-verification reasoning agent, reflective critic, divergence asker." .
+
+collab:CursorAgent a collab:LLMAgentContributor ;
+    foaf:name "Cursor IDE Agent" ;
+    dcterms:description "Local development agent used for scaffold generation, code analysis, and project execution." .
+
+collab:ElmoAgent a collab:LLMAgentContributor ;
+    foaf:name "Agent Elmo" ;
+    dcterms:description "One of Lou’s characteristic Beasts agents—context integrator, continuity keeper, and protocol enforcer." .
+
+#################################################################
+# Linking the collaborators to the ontology work
+#################################################################
+
+collab:JimmyHopperOntologyProject
+    a prov:Activity ;
+    rdfs:label "Jimmy Hopper Ontology Project" ;
+    dcterms:description
+        "Collaborative effort by Lou Springer, Arnold Wipple, and the Beasts to model extreme vocal range          using the Jimmy Hopper / Minnie Riperton comparison as a concrete case and EVRO as a general framework." ;
+    prov:wasAssociatedWith collab:LouSpringer ,
+                           collab:ArnoldWipple ,
+                           collab:GPT5Assistant ,
+                           collab:ClaudeAgent ,
+                           collab:CursorAgent ,
+                           collab:ElmoAgent ;
+    prov:startedAtTime "2025-11-23T00:00:00-07:00"^^xsd:dateTime .

@@ -1,0 +1,32 @@
+digraph Collaboration {
+    rankdir=LR;
+
+    subgraph cluster_humans {
+        label="Human Collaborators";
+        Lou [label="Lou Springer"];
+        Arnold [label="Arnold Wipple"];
+    }
+
+    subgraph cluster_beasts {
+        label="The Beasts (LLM Network)";
+        GPT5 [label="GPT-5.x Agent"];
+        Claude [label="Claude Agent"];
+        Cursor [label="Cursor IDE Agent"];
+        Elmo [label="Elmo Agent"];
+    }
+
+    subgraph cluster_project {
+        label="Jimmy Hopper / EVRO Ontology Project";
+        JHO [label="Ontology Artifacts"];
+    }
+
+    Lou -> JHO [label="structural + formal contributions"];
+    Arnold -> JHO [label="conceptual insight"];
+    GPT5 -> JHO [label="primary synthesis"];
+    Claude -> JHO [label="critique + reflection"];
+    Cursor -> JHO [label="workspace execution"];
+    Elmo -> JHO [label="continuity"];
+
+    Lou -> cluster_beasts [label="leads"];
+    cluster_beasts -> Arnold [label="supports"];
+}

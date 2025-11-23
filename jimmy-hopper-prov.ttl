@@ -1,0 +1,36 @@
+@prefix prov:   <http://www.w3.org/ns/prov#> .
+@prefix jhprov: <https://github.com/louspringer/jimmy-hopper/prov#> .
+@prefix jh:     <https://github.com/louspringer/jimmy-hopper/ontology#> .
+@prefix dcterms:<http://purl.org/dc/terms/> .
+@prefix xsd:    <http://www.w3.org/2001/XMLSchema#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+
+jhprov:GenerationActivity
+    a prov:Activity ;
+    dcterms:description
+        "Creation of the Jimmy Hopper Vocal Ontology and comparison artifacts          based on a knowledge exploration thread between Lou Springer and the assistant." ;
+    prov:startedAtTime  "2025-11-23T00:00:00-07:00"^^xsd:dateTime ;
+    prov:endedAtTime    "2025-11-23T00:00:00-07:00"^^xsd:dateTime ;
+    prov:used           jhprov:ChatTranscriptContext .
+
+jhprov:ChatTranscriptContext
+    a prov:Entity ;
+    dcterms:description
+        "Source conversational content covering Jimmy Hopper,          five-octave range implications, and contrast with Minnie Riperton." .
+
+jhprov:OntologyArtifact
+    a prov:Entity ;
+    prov:wasGeneratedBy jhprov:GenerationActivity ;
+    prov:wasAttributedTo jhprov:Lou , jhprov:Assistant ;
+    dcterms:title "Jimmy Hopper Vocal Profile and Five-Octave Range Ontology" ;
+    dcterms:format "text/turtle" .
+
+jhprov:Lou
+    a prov:Person , foaf:Person ;
+    foaf:name "Lou Springer" ;
+    dcterms:role "Primary human author, domain critic, curator." .
+
+jhprov:Assistant
+    a prov:SoftwareAgent ;
+    foaf:name "GPT-5.1" ;
+    dcterms:role "Co-author, ontology synthesizer, range analyst." .
