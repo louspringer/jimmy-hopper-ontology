@@ -1,0 +1,28 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix mt:   <https://nkllon.com/ontologies/mindtools#> .
+
+mt:MindToolsDataset a prov:Entity ;
+  dcterms:title "MindTools Ontology Dataset"@en ;
+  dcterms:creator "nkllon" ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  dcterms:created "2025-11-24"^^xsd:date ;
+  dcterms:license "All rights reserved or as permitted under source material; see source." ;
+  rdfs:comment "Dataset-level provenance for the MindTools ontology and its initial population."@en .
+
+mt:ExtractionActivity a prov:Activity ;
+  rdfs:label "Initial modeling and extraction"@en ;
+  prov:used mt:MindToolsPDF ;
+  prov:generated mt:MindToolsDataset ;
+  prov:startedAtTime "2025-11-24T00:00:00Z"^^xsd:dateTime ;
+  prov:endedAtTime "2025-11-24T00:00:00Z"^^xsd:dateTime .
+
+mt:MindToolsPDF a prov:Entity ;
+  rdfs:label "Mind Tools: Essential Skills for an Excellent Career (PDF)"@en ;
+  dcterms:identifier "file://MindToolsEbook.pdf" ;
+  dcterms:format "application/pdf" .
+
+

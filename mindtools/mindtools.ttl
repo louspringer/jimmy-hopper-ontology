@@ -1,0 +1,192 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix mt:   <https://nkllon.com/ontologies/mindtools#> .
+
+<https://nkllon.com/ontologies/mindtools>
+    a owl:Ontology ;
+    dcterms:title "MindTools Ontology"@en ;
+    dcterms:creator "nkllon" ;
+    dcterms:source "file://MindToolsEbook.pdf" ;
+    dcterms:license "All rights reserved or as permitted under source material; see source." ;
+    dcterms:created "2025-11-24"^^xsd:date ;
+    rdfs:comment "Core OWL vocabulary for modeling the Mind Tools ebook: modules, techniques, steps, inputs, outputs, examples, references, goals, stress factors, contexts and stakeholders."@en ;
+    owl:versionInfo "0.1.0" .
+
+# -----------------------------
+# Core Classes
+# -----------------------------
+
+mt:Module a owl:Class ;
+  rdfs:label "Module"@en ;
+  rdfs:comment "A major thematic grouping of techniques (e.g., Creativity Tools, Decision Making Techniques)."@en .
+
+mt:Technique a owl:Class ;
+  rdfs:label "Technique"@en ;
+  rdfs:comment "A named practical method described in the source (e.g., SCAMPER, SWOT Analysis)."@en .
+
+mt:Step a owl:Class ;
+  rdfs:label "Step"@en ;
+  rdfs:comment "An action step within a technique's procedure; steps can be ordered."@en .
+
+mt:Input a owl:Class ;
+  rdfs:label "Input"@en ;
+  rdfs:comment "A required or recommended input for applying a technique (artifacts, data, participants, constraints)."@en .
+
+mt:Output a owl:Class ;
+  rdfs:label "Output"@en ;
+  rdfs:comment "An expected output/resulting artifact of a technique (e.g., a ranked list, diagram, chart)."@en .
+
+mt:Example a owl:Class ;
+  rdfs:label "Example"@en ;
+  rdfs:comment "An illustrative example or scenario demonstrating a technique."@en .
+
+mt:Reference a owl:Class ;
+  rdfs:label "Reference"@en ;
+  rdfs:comment "A bibliographic or cross-reference supporting a technique or module."@en .
+
+mt:Goal a owl:Class ;
+  rdfs:label "Goal"@en ;
+  rdfs:comment "A desired outcome or objective addressed by a technique (e.g., prioritization, root-cause clarity)."@en .
+
+mt:StressFactor a owl:Class ;
+  rdfs:label "Stress Factor"@en ;
+  rdfs:comment "A stressor or pressure (e.g., time pressure) that a technique can mitigate."@en .
+
+mt:Context a owl:Class ;
+  rdfs:label "Context"@en ;
+  rdfs:comment "A situation or environment where a technique applies (e.g., project planning, personal time management)."@en .
+
+mt:Stakeholder a owl:Class ;
+  rdfs:label "Stakeholder"@en ;
+  rdfs:comment "A person or role involved in or impacted by a technique's application."@en .
+
+# -----------------------------
+# Object Properties
+# -----------------------------
+
+mt:isPartOfModule a owl:ObjectProperty ;
+  rdfs:label "is part of module"@en ;
+  rdfs:comment "Links a Technique to its parent Module."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range mt:Module .
+
+mt:hasStep a owl:ObjectProperty ;
+  rdfs:label "has step"@en ;
+  rdfs:comment "Associates a Technique with an ordered collection of steps represented as an RDF List. The object is expected to be an rdf:List whose members are mt:Step instances."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range rdf:List .
+
+mt:requiresInput a owl:ObjectProperty ;
+  rdfs:label "requires input"@en ;
+  rdfs:comment "Indicates an input required to execute a technique."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range mt:Input .
+
+mt:producesOutput a owl:ObjectProperty ;
+  rdfs:label "produces output"@en ;
+  rdfs:comment "Indicates an output produced by a technique."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range mt:Output .
+
+mt:hasExample a owl:ObjectProperty ;
+  rdfs:label "has example"@en ;
+  rdfs:comment "Links a Technique to an illustrative Example."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range mt:Example .
+
+mt:hasReference a owl:ObjectProperty ;
+  rdfs:label "has reference"@en ;
+  rdfs:comment "Links a Technique or Module to a Reference."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( mt:Technique mt:Module ) ] ;
+  rdfs:range mt:Reference .
+
+mt:addressesGoal a owl:ObjectProperty ;
+  rdfs:label "addresses goal"@en ;
+  rdfs:comment "Indicates a Goal that a technique helps achieve."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range mt:Goal .
+
+mt:mitigatesStress a owl:ObjectProperty ;
+  rdfs:label "mitigates stress"@en ;
+  rdfs:comment "Indicates a StressFactor a technique helps mitigate."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range mt:StressFactor .
+
+mt:relatesToTechnique a owl:ObjectProperty ;
+  rdfs:label "relates to technique"@en ;
+  rdfs:comment "Cross-reference to related techniques (complementary or alternative)."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range mt:Technique ;
+  owl:propertyChainAxiom ( ) .
+
+mt:hasPrerequisite a owl:ObjectProperty ;
+  rdfs:label "has prerequisite"@en ;
+  rdfs:comment "Indicates a prerequisite technique to perform before this technique."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range mt:Technique .
+
+mt:appliesInContext a owl:ObjectProperty ;
+  rdfs:label "applies in context"@en ;
+  rdfs:comment "Indicates a context where the technique is applicable."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range mt:Context .
+
+mt:involvesStakeholder a owl:ObjectProperty ;
+  rdfs:label "involves stakeholder"@en ;
+  rdfs:comment "Indicates a stakeholder involved in a technique's application."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range mt:Stakeholder .
+
+# -----------------------------
+# Data Properties
+# -----------------------------
+
+mt:hasMotivation a owl:DatatypeProperty ;
+  rdfs:label "has motivation"@en ;
+  rdfs:comment "Concise motivation for when/why to use the technique."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range xsd:string .
+
+mt:hasAssumption a owl:DatatypeProperty ;
+  rdfs:label "has assumption"@en ;
+  rdfs:comment "Assumptions under which a technique is valid or useful."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range xsd:string .
+
+mt:hasRisk a owl:DatatypeProperty ;
+  rdfs:label "has risk"@en ;
+  rdfs:comment "Risks or pitfalls associated with a technique."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range xsd:string .
+
+mt:hasConstraint a owl:DatatypeProperty ;
+  rdfs:label "has constraint"@en ;
+  rdfs:comment "Constraints or limitations affecting a technique's application."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range xsd:string .
+
+mt:appliesWhen a owl:DatatypeProperty ;
+  rdfs:label "applies when"@en ;
+  rdfs:comment "Conditions or situations in which the technique is appropriate."@en ;
+  rdfs:domain mt:Technique ;
+  rdfs:range xsd:string .
+
+mt:pageRef a owl:DatatypeProperty ;
+  rdfs:label "page reference"@en ;
+  rdfs:comment "Reference to a source location (e.g., 'Module 1, p.13')."@en ;
+  rdfs:domain [ a owl:Class ; owl:unionOf ( mt:Technique mt:Step mt:Reference ) ] ;
+  rdfs:range xsd:string .
+
+# -----------------------------
+# Alignment notes
+# -----------------------------
+
+mt:Technique rdfs:seeAlso skos:Concept .
+mt:Module rdfs:seeAlso skos:Concept .
+
+

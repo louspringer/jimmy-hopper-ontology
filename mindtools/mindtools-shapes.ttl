@@ -1,0 +1,71 @@
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix mt:   <https://nkllon.com/ontologies/mindtools#> .
+
+# Shape for Technique completeness
+
+mt:TechniqueShape a sh:NodeShape ;
+  sh:targetClass mt:Technique ;
+  sh:description "A Technique must have label, comment, module, >=1 input, >=1 output, and either a step list or at least one step."@en ;
+  sh:property [
+    sh:path rdfs:label ;
+    sh:minCount 1 ;
+  ] ;
+  sh:property [
+    sh:path rdfs:comment ;
+    sh:minCount 1 ;
+  ] ;
+  sh:property [
+    sh:path mt:isPartOfModule ;
+    sh:minCount 1 ;
+    sh:maxCount 1 ;
+  ] ;
+  sh:property [
+    sh:path mt:requiresInput ;
+    sh:minCount 1 ;
+  ] ;
+  sh:property [
+    sh:path mt:producesOutput ;
+    sh:minCount 1 ;
+  ] ;
+  # Either hasStep (rdf:List) or at least one explicit Step via hasExample/hasStep etc.
+  sh:or (
+    [ sh:property [ sh:path mt:hasStep ; sh:minCount 1 ] ]
+    [ sh:property [ sh:path mt:hasExample ; sh:minCount 1 ] ]  # lenient alternative if steps are embedded in example narrative
+  ) .
+
+# Shape for Step
+
+mt:StepShape a sh:NodeShape ;
+  sh:targetClass mt:Step ;
+  sh:property [
+    sh:path rdfs:label ;
+    sh:minCount 1 ;
+  ] ;
+  sh:property [
+    sh:path mt:pageRef ;
+    sh:datatype xsd:string ;
+    sh:maxCount 1 ;
+  ] .
+
+# Shape for Input
+
+mt:InputShape a sh:NodeShape ;
+  sh:targetClass mt:Input ;
+  sh:property [
+    sh:path rdfs:label ;
+    sh:minCount 1 ;
+  ] .
+
+# Shape for Output
+
+mt:OutputShape a sh:NodeShape ;
+  sh:targetClass mt:Output ;
+  sh:property [
+    sh:path rdfs:label ;
+    sh:minCount 1 ;
+  ] .
+
+

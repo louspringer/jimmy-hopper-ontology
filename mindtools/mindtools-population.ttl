@@ -1,0 +1,239 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix mt:   <https://nkllon.com/ontologies/mindtools#> .
+
+# Minimal module instances aligned with SKOS module concepts
+
+mt:Module_Creativity a mt:Module ;
+  rdfs:label "Creativity Tools"@en ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  skos:exactMatch mt:CreativityTools .
+
+mt:Module_Understanding a mt:Module ;
+  rdfs:label "Tools for Understanding Complex Situations"@en ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  skos:exactMatch mt:UnderstandingComplexSituations .
+
+mt:Module_Decision a mt:Module ;
+  rdfs:label "Techniques for Effective Decision Making"@en ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  skos:exactMatch mt:DecisionMakingTechniques .
+
+mt:Module_Planning a mt:Module ;
+  rdfs:label "Project Planning Skills"@en ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  skos:exactMatch mt:ProjectPlanningSkills .
+
+# Reusable Inputs / Outputs
+
+mt:Input_ProblemStatement a mt:Input ; rdfs:label "Problem statement"@en .
+mt:Input_Stakeholders a mt:Input ; rdfs:label "Stakeholders/participants"@en .
+mt:Input_DataHistorical a mt:Input ; rdfs:label "Historical data or observations"@en .
+mt:Input_Criteria a mt:Input ; rdfs:label "Evaluation criteria"@en .
+mt:Input_Alternatives a mt:Input ; rdfs:label "Alternative options"@en .
+
+mt:Output_IdeaList a mt:Output ; rdfs:label "Idea list"@en .
+mt:Output_PrioritizedList a mt:Output ; rdfs:label "Prioritized list"@en .
+mt:Output_DiagramFishbone a mt:Output ; rdfs:label "Cause-and-effect (Ishikawa) diagram"@en .
+mt:Output_SWOTMatrix a mt:Output ; rdfs:label "SWOT matrix"@en .
+mt:Output_PESTMatrix a mt:Output ; rdfs:label "PEST analysis matrix"@en .
+mt:Output_DecisionTree a mt:Output ; rdfs:label "Decision tree with expected values"@en .
+mt:Output_GanttChart a mt:Output ; rdfs:label "Gantt chart"@en .
+mt:Output_CriticalPath a mt:Output ; rdfs:label "Critical path network"@en .
+
+# Goals and Stressors
+
+mt:Goal_IdeaGeneration a mt:Goal ; rdfs:label "Generate diverse ideas"@en .
+mt:Goal_Prioritization a mt:Goal ; rdfs:label "Prioritize options by impact"@en .
+mt:Goal_RootCauseClarity a mt:Goal ; rdfs:label "Clarify causes and effects"@en .
+mt:Goal_PlanningClarity a mt:Goal ; rdfs:label "Clarify schedule and dependencies"@en .
+
+mt:Stress_TimePressure a mt:StressFactor ; rdfs:label "Time pressure"@en .
+mt:Stress_StakeholderConflict a mt:StressFactor ; rdfs:label "Stakeholder conflict"@en .
+
+# -------------------------
+# Techniques
+# -------------------------
+
+# Brainstorming
+
+mt:Brainstorming a mt:Technique ;
+  rdfs:label "Brainstorming"@en ;
+  rdfs:comment "Group idea generation withholding judgment during ideation, followed by convergence."@en ;
+  mt:isPartOfModule mt:Module_Creativity ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  mt:hasMotivation "Quickly expand the solution space and encourage diverse thinking."@en ;
+  mt:appliesWhen "The team needs many ideas and psychological safety can be maintained."@en ;
+  mt:requiresInput mt:Input_ProblemStatement , mt:Input_Stakeholders ;
+  mt:producesOutput mt:Output_IdeaList ;
+  mt:addressesGoal mt:Goal_IdeaGeneration ;
+  mt:mitigatesStress mt:Stress_StakeholderConflict ;
+  mt:hasExample mt:Brainstorming_Example ;
+  mt:hasStep ( mt:Brainstorming_S1 mt:Brainstorming_S2 mt:Brainstorming_S3 mt:Brainstorming_S4 ) .
+
+mt:Brainstorming_S1 a mt:Step ; rdfs:label "Frame problem and rules"@en ; mt:pageRef "Module 1" .
+mt:Brainstorming_S2 a mt:Step ; rdfs:label "Diverge: rapid idea generation"@en ; mt:pageRef "Module 1" .
+mt:Brainstorming_S3 a mt:Step ; rdfs:label "Cluster and combine ideas"@en ; mt:pageRef "Module 1" .
+mt:Brainstorming_S4 a mt:Step ; rdfs:label "Converge: shortlist promising ideas"@en ; mt:pageRef "Module 1" .
+
+mt:Brainstorming_Example a mt:Example ;
+  rdfs:label "Brainstorming example"@en ;
+  rdfs:comment "Marketing team generates 100+ taglines in 20 minutes; shortlist by dot-voting."@en .
+
+# SCAMPER
+
+mt:SCAMPER a mt:Technique ;
+  rdfs:label "SCAMPER"@en ;
+  rdfs:comment "Apply prompts: Substitute, Combine, Adapt, Modify, Put to other use, Eliminate, Reverse."@en ;
+  mt:isPartOfModule mt:Module_Creativity ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  mt:requiresInput mt:Input_ProblemStatement ;
+  mt:producesOutput mt:Output_IdeaList ;
+  mt:addressesGoal mt:Goal_IdeaGeneration ;
+  mt:hasStep ( mt:SCAMPER_S1 mt:SCAMPER_S2 mt:SCAMPER_S3 mt:SCAMPER_S4 mt:SCAMPER_S5 mt:SCAMPER_S6 mt:SCAMPER_S7 ) .
+
+mt:SCAMPER_S1 a mt:Step ; rdfs:label "Substitute"@en .
+mt:SCAMPER_S2 a mt:Step ; rdfs:label "Combine"@en .
+mt:SCAMPER_S3 a mt:Step ; rdfs:label "Adapt"@en .
+mt:SCAMPER_S4 a mt:Step ; rdfs:label "Modify"@en .
+mt:SCAMPER_S5 a mt:Step ; rdfs:label "Put to other use"@en .
+mt:SCAMPER_S6 a mt:Step ; rdfs:label "Eliminate"@en .
+mt:SCAMPER_S7 a mt:Step ; rdfs:label "Reverse"@en .
+
+# SWOT
+
+mt:SWOT a mt:Technique ;
+  rdfs:label "SWOT Analysis"@en ;
+  rdfs:comment "Analyze Strengths, Weaknesses, Opportunities, and Threats to inform strategy."@en ;
+  mt:isPartOfModule mt:Module_Understanding ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  mt:requiresInput mt:Input_ProblemStatement , mt:Input_DataHistorical ;
+  mt:producesOutput mt:Output_SWOTMatrix ;
+  mt:addressesGoal mt:Goal_RootCauseClarity ;
+  mt:hasStep ( mt:SWOT_S1 mt:SWOT_S2 mt:SWOT_S3 mt:SWOT_S4 ) .
+
+mt:SWOT_S1 a mt:Step ; rdfs:label "List strengths"@en .
+mt:SWOT_S2 a mt:Step ; rdfs:label "List weaknesses"@en .
+mt:SWOT_S3 a mt:Step ; rdfs:label "List opportunities"@en .
+mt:SWOT_S4 a mt:Step ; rdfs:label "List threats"@en .
+
+# PEST
+
+mt:PEST a mt:Technique ;
+  rdfs:label "PEST Analysis"@en ;
+  rdfs:comment "Assess Political, Economic, Sociocultural, and Technological factors."@en ;
+  mt:isPartOfModule mt:Module_Understanding ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  mt:requiresInput mt:Input_ProblemStatement , mt:Input_DataHistorical ;
+  mt:producesOutput mt:Output_PESTMatrix ;
+  mt:addressesGoal mt:Goal_RootCauseClarity ;
+  mt:hasStep ( mt:PEST_S1 mt:PEST_S2 mt:PEST_S3 mt:PEST_S4 ) .
+
+mt:PEST_S1 a mt:Step ; rdfs:label "Political factors"@en .
+mt:PEST_S2 a mt:Step ; rdfs:label "Economic factors"@en .
+mt:PEST_S3 a mt:Step ; rdfs:label "Sociocultural factors"@en .
+mt:PEST_S4 a mt:Step ; rdfs:label "Technological factors"@en .
+
+# Decision Tree
+
+mt:DecisionTree a mt:Technique ;
+  rdfs:label "Decision Tree Analysis"@en ;
+  rdfs:comment "Model decisions and chance events; compute expected values."@en ;
+  mt:isPartOfModule mt:Module_Decision ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  mt:requiresInput mt:Input_Alternatives , mt:Input_Criteria , mt:Input_DataHistorical ;
+  mt:producesOutput mt:Output_DecisionTree ;
+  mt:addressesGoal mt:Goal_Prioritization ;
+  mt:hasStep ( mt:DT_S1 mt:DT_S2 mt:DT_S3 mt:DT_S4 ) .
+
+mt:DT_S1 a mt:Step ; rdfs:label "Define decision alternatives"@en .
+mt:DT_S2 a mt:Step ; rdfs:label "Model chance events and probabilities"@en .
+mt:DT_S3 a mt:Step ; rdfs:label "Assign payoffs/costs"@en .
+mt:DT_S4 a mt:Step ; rdfs:label "Compute expected values and choose"@en .
+
+# Pareto
+
+mt:Pareto a mt:Technique ;
+  rdfs:label "Pareto Analysis"@en ;
+  rdfs:comment "Rank problems/causes by cumulative impact (80/20 principle)."@en ;
+  mt:isPartOfModule mt:Module_Decision ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  mt:requiresInput mt:Input_DataHistorical ;
+  mt:producesOutput mt:Output_PrioritizedList ;
+  mt:addressesGoal mt:Goal_Prioritization ;
+  mt:hasStep ( mt:Pareto_S1 mt:Pareto_S2 mt:Pareto_S3 ) .
+
+mt:Pareto_S1 a mt:Step ; rdfs:label "Quantify frequency/impact of issues"@en .
+mt:Pareto_S2 a mt:Step ; rdfs:label "Sort descending, compute cumulative %"@en .
+mt:Pareto_S3 a mt:Step ; rdfs:label "Identify the vital few"@en .
+
+# Force Field
+
+mt:ForceField a mt:Technique ;
+  rdfs:label "Force Field Analysis"@en ;
+  rdfs:comment "Weigh driving vs restraining forces affecting change."@en ;
+  mt:isPartOfModule mt:Module_Decision ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  mt:requiresInput mt:Input_ProblemStatement , mt:Input_Stakeholders ;
+  mt:producesOutput mt:Output_PrioritizedList ;
+  mt:addressesGoal mt:Goal_Prioritization ;
+  mt:hasStep ( mt:FFA_S1 mt:FFA_S2 mt:FFA_S3 ) .
+
+mt:FFA_S1 a mt:Step ; rdfs:label "List driving forces"@en .
+mt:FFA_S2 a mt:Step ; rdfs:label "List restraining forces"@en .
+mt:FFA_S3 a mt:Step ; rdfs:label "Score and plan to strengthen/weaken"@en .
+
+# Six Thinking Hats
+
+mt:SixHats a mt:Technique ;
+  rdfs:label "Six Thinking Hats"@en ;
+  rdfs:comment "Parallel thinking framework: white, red, black, yellow, green, blue hats."@en ;
+  mt:isPartOfModule mt:Module_Decision ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  mt:requiresInput mt:Input_Stakeholders , mt:Input_ProblemStatement ;
+  mt:producesOutput mt:Output_IdeaList ;
+  mt:addressesGoal mt:Goal_IdeaGeneration ;
+  mt:hasStep ( mt:Hats_S1 mt:Hats_S2 mt:Hats_S3 ) .
+
+mt:Hats_S1 a mt:Step ; rdfs:label "Explain hats and roles"@en .
+mt:Hats_S2 a mt:Step ; rdfs:label "Cycle hats to explore perspectives"@en .
+mt:Hats_S3 a mt:Step ; rdfs:label "Synthesize and decide next actions"@en .
+
+# Gantt Charts
+
+mt:Gantt a mt:Technique ;
+  rdfs:label "Gantt Charts"@en ;
+  rdfs:comment "Visualize project schedule with tasks vs time."@en ;
+  mt:isPartOfModule mt:Module_Planning ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  mt:requiresInput mt:Input_Alternatives , mt:Input_DataHistorical ;
+  mt:producesOutput mt:Output_GanttChart ;
+  mt:addressesGoal mt:Goal_PlanningClarity ;
+  mt:hasStep ( mt:Gantt_S1 mt:Gantt_S2 mt:Gantt_S3 ) .
+
+mt:Gantt_S1 a mt:Step ; rdfs:label "List tasks and durations"@en .
+mt:Gantt_S2 a mt:Step ; rdfs:label "Sequence tasks and dependencies"@en .
+mt:Gantt_S3 a mt:Step ; rdfs:label "Render chart and track progress"@en .
+
+# Critical Path / PERT
+
+mt:PERT a mt:Technique ;
+  rdfs:label "Critical Path Analysis & PERT"@en ;
+  rdfs:comment "Model precedence network, estimate durations (optimistic/likely/pessimistic), find critical path."@en ;
+  mt:isPartOfModule mt:Module_Planning ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  mt:requiresInput mt:Input_Alternatives , mt:Input_DataHistorical ;
+  mt:producesOutput mt:Output_CriticalPath ;
+  mt:addressesGoal mt:Goal_PlanningClarity ;
+  mt:hasStep ( mt:PERT_S1 mt:PERT_S2 mt:PERT_S3 mt:PERT_S4 ) .
+
+mt:PERT_S1 a mt:Step ; rdfs:label "List tasks and dependencies"@en .
+mt:PERT_S2 a mt:Step ; rdfs:label "Estimate durations (O/M/P)"@en .
+mt:PERT_S3 a mt:Step ; rdfs:label "Compute earliest/latest times"@en .
+mt:PERT_S4 a mt:Step ; rdfs:label "Identify critical path and slack"@en .
+
+

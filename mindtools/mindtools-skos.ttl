@@ -1,0 +1,134 @@
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix mt:   <https://nkllon.com/ontologies/mindtools#> .
+
+# Concept Schemes
+
+mt:ModulesScheme a skos:ConceptScheme ;
+  dcterms:title "MindTools Modules"@en ;
+  dcterms:source "file://MindToolsEbook.pdf" ;
+  skos:hasTopConcept mt:CreativityTools ,
+                     mt:UnderstandingComplexSituations ,
+                     mt:DecisionMakingTechniques ,
+                     mt:ProjectPlanningSkills ,
+                     mt:InformationAndStudySkills ,
+                     mt:MemoryTechniques ,
+                     mt:TimeManagementSkills ,
+                     mt:StressManagement ,
+                     mt:CommunicationSkills ,
+                     mt:LeadershipSkills .
+
+mt:TechniquesScheme a skos:ConceptScheme ;
+  dcterms:title "MindTools Techniques"@en ;
+  dcterms:source "file://MindToolsEbook.pdf" .
+
+# Modules (top concepts)
+
+mt:CreativityTools a skos:Concept ;
+  skos:inScheme mt:ModulesScheme ;
+  skos:prefLabel "Creativity Tools"@en .
+
+mt:UnderstandingComplexSituations a skos:Concept ;
+  skos:inScheme mt:ModulesScheme ;
+  skos:prefLabel "Tools for Understanding Complex Situations"@en .
+
+mt:DecisionMakingTechniques a skos:Concept ;
+  skos:inScheme mt:ModulesScheme ;
+  skos:prefLabel "Techniques for Effective Decision Making"@en .
+
+mt:ProjectPlanningSkills a skos:Concept ;
+  skos:inScheme mt:ModulesScheme ;
+  skos:prefLabel "Project Planning Skills"@en .
+
+mt:InformationAndStudySkills a skos:Concept ;
+  skos:inScheme mt:ModulesScheme ;
+  skos:prefLabel "Information & Study Skills"@en .
+
+mt:MemoryTechniques a skos:Concept ;
+  skos:inScheme mt:ModulesScheme ;
+  skos:prefLabel "Memory Techniques"@en .
+
+mt:TimeManagementSkills a skos:Concept ;
+  skos:inScheme mt:ModulesScheme ;
+  skos:prefLabel "Time Management Skills"@en .
+
+mt:StressManagement a skos:Concept ;
+  skos:inScheme mt:ModulesScheme ;
+  skos:prefLabel "Techniques for Controlling Stress"@en .
+
+mt:CommunicationSkills a skos:Concept ;
+  skos:inScheme mt:ModulesScheme ;
+  skos:prefLabel "Communication Skills"@en .
+
+mt:LeadershipSkills a skos:Concept ;
+  skos:inScheme mt:ModulesScheme ;
+  skos:prefLabel "Leadership Skills"@en .
+
+# A non-exhaustive set of techniques as SKOS concepts (linked to the Techniques scheme)
+
+mt:BrainstormingConcept a skos:Concept ;
+  skos:inScheme mt:TechniquesScheme ;
+  skos:prefLabel "Brainstorming"@en ;
+  skos:definition "A group creativity technique to generate many ideas rapidly, withholding judgment during idea generation."@en ;
+  skos:broader mt:CreativityTools .
+
+mt:SCAMPERConcept a skos:Concept ;
+  skos:inScheme mt:TechniquesScheme ;
+  skos:prefLabel "SCAMPER"@en ;
+  skos:altLabel "Substitute, Combine, Adapt, Modify, Put to other use, Eliminate, Reverse"@en ;
+  skos:definition "A checklist-based ideation technique prompting transformations of an existing idea or problem space."@en ;
+  skos:broader mt:CreativityTools .
+
+mt:SWOTConcept a skos:Concept ;
+  skos:inScheme mt:TechniquesScheme ;
+  skos:prefLabel "SWOT Analysis"@en ;
+  skos:definition "Analysis of Strengths, Weaknesses, Opportunities, and Threats to inform strategy."@en ;
+  skos:broader mt:UnderstandingComplexSituations .
+
+mt:PESTConcept a skos:Concept ;
+  skos:inScheme mt:TechniquesScheme ;
+  skos:prefLabel "PEST Analysis"@en ;
+  skos:altLabel "PESTLE"@en ;
+  skos:definition "Analysis of Political, Economic, Sociocultural, and Technological macro-environmental factors."@en ;
+  skos:broader mt:UnderstandingComplexSituations .
+
+mt:DecisionTreeConcept a skos:Concept ;
+  skos:inScheme mt:TechniquesScheme ;
+  skos:prefLabel "Decision Tree Analysis"@en ;
+  skos:definition "A tree-based model of decisions and chance events with expected value calculations."@en ;
+  skos:broader mt:DecisionMakingTechniques .
+
+mt:ParetoConcept a skos:Concept ;
+  skos:inScheme mt:TechniquesScheme ;
+  skos:prefLabel "Pareto Analysis"@en ;
+  skos:altLabel "80/20 Rule"@en ;
+  skos:definition "Technique to prioritize problems or causes by cumulative impact (often 80/20 distribution)."@en ;
+  skos:broader mt:DecisionMakingTechniques .
+
+mt:SixHatsConcept a skos:Concept ;
+  skos:inScheme mt:TechniquesScheme ;
+  skos:prefLabel "Six Thinking Hats"@en ;
+  skos:definition "Parallel thinking framework assigning roles (hats) to explore different perspectives."@en ;
+  skos:broader mt:DecisionMakingTechniques .
+
+mt:ForceFieldConcept a skos:Concept ;
+  skos:inScheme mt:TechniquesScheme ;
+  skos:prefLabel "Force Field Analysis"@en ;
+  skos:definition "Technique to weigh driving and restraining forces impacting change."@en ;
+  skos:broader mt:DecisionMakingTechniques .
+
+mt:GanttConcept a skos:Concept ;
+  skos:inScheme mt:TechniquesScheme ;
+  skos:prefLabel "Gantt Charts"@en ;
+  skos:definition "A bar chart visualization for project schedules (tasks vs time)."@en ;
+  skos:broader mt:ProjectPlanningSkills .
+
+mt:PERTConcept a skos:Concept ;
+  skos:inScheme mt:TechniquesScheme ;
+  skos:prefLabel "Critical Path Analysis & PERT"@en ;
+  skos:definition "Techniques to model task dependencies, durations, and identify the critical path."@en ;
+  skos:broader mt:ProjectPlanningSkills .
+
+
